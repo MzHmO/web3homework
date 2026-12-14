@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --shadow-center: 0 0 12px -2px rgb(0 0 0 / 0.05);
+  --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@plugin "daisyui" {
+  themes:
+    light,
+    dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+
+  --color-primary: #6d28d9;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ede9fe;
+  --color-secondary-content: #4c1d95;
+  --color-accent: #14b8a6;
+  --color-accent-content: #042f2e;
+  --color-neutral: #1e1b4b;
+  --color-neutral-content: #eef2ff;
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f3ff;
+  --color-base-300: #ddd6fe;
+  --color-base-content: #1e1b4b;
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+  --color-success: #059669;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #1e1b4b;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --radius-selector: 0.5rem;
+
+  --tt-tailw: 6px;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+
+  --color-primary: #a78bfa;
+  --color-primary-content: #2e1065;
+  --color-secondary: #3b2f63;
+  --color-secondary-content: #ede9fe;
+  --color-accent: #2dd4bf;
+  --color-accent-content: #042f2e;
+  --color-neutral: #2a2140;
+  --color-neutral-content: #ede9fe;
+  --color-base-100: #1e1833;
+  --color-base-200: #171226;
+  --color-base-300: #2d2545;
+  --color-base-content: #ede9fe;
+  --color-info: #60a5fa;
+  --color-info-content: #0c1a3a;
+  --color-success: #34d399;
+  --color-success-content: #042f2e;
+  --color-warning: #fbbf24;
+  --color-warning-content: #2a1a00;
+  --color-error: #f87171;
+  --color-error-content: #3a0a0a;
+
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --radius-selector: 0.5rem;
+
+  --tt-tailw: 6px;
+  --tt-bg: var(--color-primary);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  p {
+    margin: 1rem 0;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+}
+
+:root,
+[data-theme] {
+  background: var(--color-base-200);
+}
+
+.btn {
+  box-shadow: none;
+}
+
+.link {
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  opacity: 80%;
+}
